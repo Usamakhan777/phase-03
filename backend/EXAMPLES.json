@@ -1,0 +1,440 @@
+{
+  "info": {
+    "name": "Phase 3 Todo Backend API",
+    "description": "Complete PHASE 3 implementation with advanced features",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "baseUrl": "http://localhost:5000/api"
+  },
+  "examples": {
+    "user_signup": {
+      "request": {
+        "method": "POST",
+        "endpoint": "/users/signup",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "email": "john.doe@example.com",
+          "password": "SecurePass123",
+          "firstName": "John",
+          "lastName": "Doe"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "success": true,
+          "message": "User registered successfully",
+          "data": {
+            "user": {
+              "_id": "65abc123def456...",
+              "email": "john.doe@example.com",
+              "firstName": "John",
+              "lastName": "Doe",
+              "isActive": true,
+              "createdAt": "2024-02-16T10:00:00Z",
+              "updatedAt": "2024-02-16T10:00:00Z"
+            },
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          }
+        }
+      }
+    },
+    "user_login": {
+      "request": {
+        "method": "POST",
+        "endpoint": "/users/login",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "email": "john.doe@example.com",
+          "password": "SecurePass123"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Login successful",
+          "data": {
+            "user": {
+              "_id": "65abc123def456...",
+              "email": "john.doe@example.com",
+              "firstName": "John",
+              "lastName": "Doe"
+            },
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          }
+        }
+      }
+    },
+    "create_todo_high_priority": {
+      "request": {
+        "method": "POST",
+        "endpoint": "/todos",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {token}"
+        },
+        "body": {
+          "title": "Complete Phase 3 Backend",
+          "description": "Implement all advanced features including filtering, sorting, and pagination",
+          "priority": "high",
+          "dueDate": "2024-02-28T23:59:59Z",
+          "tags": ["backend", "urgent", "phase3"]
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "success": true,
+          "message": "Todo created successfully",
+          "data": {
+            "todo": {
+              "_id": "65abc456ghi789...",
+              "userId": "65abc123def456...",
+              "title": "Complete Phase 3 Backend",
+              "description": "Implement all advanced features including filtering, sorting, and pagination",
+              "completed": false,
+              "priority": "high",
+              "dueDate": "2024-02-28T23:59:59Z",
+              "tags": ["backend", "urgent", "phase3"],
+              "isArchived": false,
+              "createdAt": "2024-02-16T10:00:00Z",
+              "updatedAt": "2024-02-16T10:00:00Z"
+            }
+          }
+        }
+      }
+    },
+    "create_todo_medium_priority": {
+      "request": {
+        "method": "POST",
+        "endpoint": "/todos",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {token}"
+        },
+        "body": {
+          "title": "Code Review",
+          "description": "Review pull requests from team members",
+          "priority": "medium",
+          "dueDate": "2024-02-25T17:00:00Z",
+          "tags": ["review", "code"]
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "success": true,
+          "message": "Todo created successfully",
+          "data": {
+            "todo": {
+              "_id": "65abc789jkl012...",
+              "userId": "65abc123def456...",
+              "title": "Code Review",
+              "description": "Review pull requests from team members",
+              "completed": false,
+              "priority": "medium",
+              "dueDate": "2024-02-25T17:00:00Z",
+              "tags": ["review", "code"],
+              "isArchived": false,
+              "createdAt": "2024-02-16T10:30:00Z",
+              "updatedAt": "2024-02-16T10:30:00Z"
+            }
+          }
+        }
+      }
+    },
+    "get_todos_all": {
+      "request": {
+        "method": "GET",
+        "endpoint": "/todos",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        },
+        "query": {
+          "page": 1,
+          "limit": 10
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Todos fetched successfully",
+          "data": {
+            "todos": [
+              {
+                "_id": "65abc456ghi789...",
+                "title": "Complete Phase 3 Backend",
+                "priority": "high",
+                "completed": false,
+                "dueDate": "2024-02-28T23:59:59Z",
+                "tags": ["backend", "urgent", "phase3"],
+                "isArchived": false
+              },
+              {
+                "_id": "65abc789jkl012...",
+                "title": "Code Review",
+                "priority": "medium",
+                "completed": false,
+                "dueDate": "2024-02-25T17:00:00Z",
+                "tags": ["review", "code"],
+                "isArchived": false
+              }
+            ],
+            "pagination": {
+              "totalTodos": 2,
+              "currentPage": 1,
+              "totalPages": 1,
+              "limit": 10
+            }
+          }
+        }
+      }
+    },
+    "filter_high_priority": {
+      "request": {
+        "method": "GET",
+        "endpoint": "/todos",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        },
+        "query": {
+          "priority": "high"
+        }
+      },
+      "description": "Get only high priority todos"
+    },
+    "filter_pending_todos": {
+      "request": {
+        "method": "GET",
+        "endpoint": "/todos",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        },
+        "query": {
+          "completed": "false"
+        }
+      },
+      "description": "Get only pending (incomplete) todos"
+    },
+    "filter_by_tags": {
+      "request": {
+        "method": "GET",
+        "endpoint": "/todos",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        },
+        "query": {
+          "tags": "backend,urgent"
+        }
+      },
+      "description": "Get todos with specific tags (comma-separated)"
+    },
+    "filter_by_date_range": {
+      "request": {
+        "method": "GET",
+        "endpoint": "/todos",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        },
+        "query": {
+          "dueDateFrom": "2024-02-01T00:00:00Z",
+          "dueDateTo": "2024-02-29T23:59:59Z"
+        }
+      },
+      "description": "Get todos due in February 2024"
+    },
+    "search_todos": {
+      "request": {
+        "method": "GET",
+        "endpoint": "/todos",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        },
+        "query": {
+          "search": "Phase"
+        }
+      },
+      "description": "Full-text search in title and description"
+    },
+    "sort_by_due_date_asc": {
+      "request": {
+        "method": "GET",
+        "endpoint": "/todos",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        },
+        "query": {
+          "sortBy": "dueDate",
+          "sortOrder": "asc"
+        }
+      },
+      "description": "Sort todos by due date (earliest first)"
+    },
+    "sort_by_priority": {
+      "request": {
+        "method": "GET",
+        "endpoint": "/todos",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        },
+        "query": {
+          "sortBy": "priority",
+          "sortOrder": "desc"
+        }
+      },
+      "description": "Sort todos by priority (high to low)"
+    },
+    "complex_filter": {
+      "request": {
+        "method": "GET",
+        "endpoint": "/todos",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        },
+        "query": {
+          "priority": "high",
+          "completed": "false",
+          "sortBy": "dueDate",
+          "sortOrder": "asc",
+          "page": 1,
+          "limit": 20
+        }
+      },
+      "description": "High priority pending todos, sorted by due date, with pagination"
+    },
+    "update_todo": {
+      "request": {
+        "method": "PUT",
+        "endpoint": "/todos/{todoId}",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {token}"
+        },
+        "body": {
+          "completed": true,
+          "priority": "low",
+          "tags": ["done", "completed"]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Todo updated successfully",
+          "data": {
+            "todo": {
+              "_id": "65abc456ghi789...",
+              "title": "Complete Phase 3 Backend",
+              "completed": true,
+              "priority": "low",
+              "tags": ["done", "completed"],
+              "updatedAt": "2024-02-16T12:00:00Z"
+            }
+          }
+        }
+      }
+    },
+    "archive_todo": {
+      "request": {
+        "method": "PATCH",
+        "endpoint": "/todos/{todoId}/archive",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        }
+      },
+      "description": "Soft delete - archive a todo"
+    },
+    "restore_todo": {
+      "request": {
+        "method": "PATCH",
+        "endpoint": "/todos/{todoId}/restore",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        }
+      },
+      "description": "Restore an archived todo"
+    },
+    "get_archived_todos": {
+      "request": {
+        "method": "GET",
+        "endpoint": "/todos/archived",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        },
+        "query": {
+          "page": 1,
+          "limit": 10
+        }
+      },
+      "description": "Get all archived todos with pagination"
+    },
+    "delete_todo": {
+      "request": {
+        "method": "DELETE",
+        "endpoint": "/todos/{todoId}",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        }
+      },
+      "description": "Permanently delete a todo"
+    },
+    "delete_all_archived": {
+      "request": {
+        "method": "DELETE",
+        "endpoint": "/todos/archived/all",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        }
+      },
+      "description": "Permanently delete all archived todos"
+    }
+  },
+  "validation_examples": {
+    "valid_todo_creation": {
+      "title": "Valid Example",
+      "payload": {
+        "title": "Learn MongoDB",
+        "description": "Complete MongoDB course",
+        "priority": "high",
+        "dueDate": "2024-03-01T23:59:59Z",
+        "tags": ["learning", "database"]
+      }
+    },
+    "minimal_todo_creation": {
+      "title": "Minimal Required Fields",
+      "payload": {
+        "title": "Simple Task"
+      },
+      "note": "Only title is required"
+    },
+    "invalid_priority": {
+      "title": "Invalid",
+      "payload": {
+        "title": "Task",
+        "priority": "super-high"
+      },
+      "error": "priority must be one of: low, medium, high"
+    },
+    "invalid_date": {
+      "title": "Invalid",
+      "payload": {
+        "title": "Task",
+        "dueDate": "not-a-date"
+      },
+      "error": "dueDate must be a valid date"
+    }
+  },
+  "curl_examples": {
+    "signup": "curl -X POST http://localhost:5000/api/users/signup -H 'Content-Type: application/json' -d '{\"email\":\"user@example.com\",\"password\":\"Pass123\",\"firstName\":\"John\"}'",
+    "create_todo": "curl -X POST http://localhost:5000/api/todos -H 'Authorization: Bearer TOKEN' -H 'Content-Type: application/json' -d '{\"title\":\"Task\",\"priority\":\"high\",\"tags\":[\"work\"]}'",
+    "get_todos": "curl -X GET 'http://localhost:5000/api/todos?priority=high&sortBy=dueDate&sortOrder=asc' -H 'Authorization: Bearer TOKEN'",
+    "update_todo": "curl -X PUT http://localhost:5000/api/todos/ID -H 'Authorization: Bearer TOKEN' -H 'Content-Type: application/json' -d '{\"completed\":true}'",
+    "archive_todo": "curl -X PATCH http://localhost:5000/api/todos/ID/archive -H 'Authorization: Bearer TOKEN'",
+    "search": "curl -X GET 'http://localhost:5000/api/todos?search=meeting' -H 'Authorization: Bearer TOKEN'"
+  }
+}
